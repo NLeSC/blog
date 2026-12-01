@@ -7,6 +7,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { rehypeBasePaths } from './src/lib/rehype-base-paths.mjs';
 import { rehypeColocatedHtmlImages } from './src/lib/rehype-colocated-html-images.mjs';
+import { postAttachments, rehypeColocatedAttachments } from './src/lib/post-attachments.mjs';
 
 const base = '/';
 const legacyRedirectPaths = loadLegacyRedirectPaths();
@@ -29,10 +30,10 @@ function sitemapFilter(page) {
 export default defineConfig({
   site: 'https://blog.esciencecenter.nl',
   base,
-  integrations: [sitemap({ filter: sitemapFilter })],
+  integrations: [sitemap({ filter: sitemapFilter }), postAttachments()],
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeColocatedHtmlImages, [rehypeBasePaths, { base }]],
+    rehypePlugins: [rehypeKatex, rehypeColocatedHtmlImages, rehypeColocatedAttachments, [rehypeBasePaths, { base }]],
   },
   prefetch: {
     prefetchAll: true,

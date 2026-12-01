@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { isCoverPath } from '../src/lib/cover-path.mjs';
+import { isAttachmentFile } from '../src/lib/post-attachments.mjs';
 
 const root = process.cwd();
 const postsDir = join(root, 'content/posts');
@@ -134,6 +135,21 @@ for (const file of walk(postsDir).filter((path) => path.endsWith('.md'))) {
     const [tag, src] = match;
     const alt = tag.match(/\balt=["']([^"']*)["']/)?.[1] || '';
     checkImage(file, src, alt);
+  }
+
+  for (const match of text.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)[^)]*\)|<a\b[^>]*\bhref=["']([^"']+)["']/g)) {
+    checkAttachmentLink(file, match[1] || match[2]);
+  }
+}
+
+// Relative links to non-image files (./slides.pdf) must point at a file in the post folder.
+function checkAttachmentLink(file, href) {
+  const path = decodeURIComponent(href.split(/[#?]/)[0]);
+  if (!path.startsWith('./') || !isAttachmentFile(path)) return;
+  if (basename(file) !== 'index.md') {
+    add(errors, file, `attachments need a post directory with index.md: ${href}`);
+  } else if (path.slice(2).includes('/') || !existsSync(join(dirname(file), path))) {
+    add(errors, file, `missing colocated attachment (must sit next to index.md): ${href}`);
   }
 }
 

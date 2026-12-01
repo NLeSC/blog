@@ -145,7 +145,7 @@ For a rendered example, see the [formatting guide](content/posts/2026-06-11%20-%
 ## Content rules
 
 1. **One post per directory.** Put its Markdown in `index.md`.
-2. **Keep post assets with the post.** Put images next to `index.md` and reference them with relative paths. Don't hotlink external images — download them and commit them with the post. Use descriptive filenames: `why-we-build-tools-diagram.png` not `IMG_4829.jpg`.
+2. **Keep post assets with the post.** Put images next to `index.md` and reference them with relative paths. Don't hotlink external images — download them and commit them with the post. Use descriptive filenames: `why-we-build-tools-diagram.png` not `IMG_4829.jpg`. The same applies to attachments such as PDFs or data files: put them next to `index.md` and link them relatively, e.g. `[slides (PDF)](./adore-slides.pdf)`. They are published under `/assets/attachments/<post-folder>/`; files of unpublished posts are not.
 3. **HTML is allowed when it adds value.** Keep it minimal and purposeful: embeds, `<details>`, and small semantic elements are fine. Avoid large custom layouts inside posts unless there is a strong editorial reason.
 4. **Frontmatter before body.** The `---` block must be the first thing in the file.
 5. **Directory naming convention.** `YYYY-MM-DD - post-slug/index.md`. Publication date comes from the directory name; keep author names in metadata only.
