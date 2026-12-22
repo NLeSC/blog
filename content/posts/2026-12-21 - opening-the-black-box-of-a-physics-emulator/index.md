@@ -20,7 +20,7 @@ tags:
 
 Neural networks are very good at finding patterns, but they do not follow explicit rules. A high accuracy score does not tell us how a prediction was made. A network can score well by using a coincidence in the training data, a problem known as shortcut learning or the "Clever Hans" effect, and its error metrics will not warn us. In science there is another reason to look inside: if a network has learned a useful description of a physical system, that description might teach us something, if we can read it.
 
-We trained an emulator of the **Gray-Scott model** and used a **sparse autoencoder (SAE)** to pull a set of features out of its internal activations. We then tested those features in three ways: we watched how they relate to physical quantities, we broke a prediction into feature contributions, and we changed features inside the running network to see what happened. A fuller and more technical account is available in [our paper](LINKX).
+We trained an emulator of the **Gray-Scott model** and used a **sparse autoencoder (SAE)** to pull a set of features out of its internal activations. We then tested those features in three ways: we watched how they relate to physical quantities, we broke a prediction into feature contributions, and we changed features inside the running network to see what happened. A fuller and more technical account is available in [our paper](https://arxiv.org/pdf/2612.34948).
 
 ## The Gray-Scott model: chemical spots in motion
 
@@ -101,7 +101,7 @@ At the waist of a dividing spot, two features account for most of the predicted 
 
 ## Steering: testing what each feature does
 
-**Steering** means changing the network's internal activations while it runs. At each step, we take a chosen feature in each cell and either remove it, strengthen it, or reverse it. The other features stay the same. The edit is applied to every cell, but only matters where the feature is active. We use the same 32 starting states and run for 10 calls, once unchanged and once steered. The [paper](LINKX) tests several settings and gives the full steering protocol; here we show a few clear examples.
+**Steering** means changing the network's internal activations while it runs. At each step, we take a chosen feature in each cell and either remove it, strengthen it, or reverse it. The other features stay the same. The edit is applied to every cell, but only matters where the feature is active. We use the same 32 starting states and run for 10 calls, once unchanged and once steered. The [paper](https://arxiv.org/pdf/2612.34948) tests several settings and gives the full steering protocol; here we show a few clear examples.
 
 We start with feature **402**, which we saw earlier lighting up on the right-hand edge of each spot. If the emulator uses it, strengthening it should push spots right and reversing it should push them left. That is what happens: reversed, the spots drift left; strengthened, they drift right. 
 
@@ -142,7 +142,7 @@ Our study also shows the limits. A feature can mark an event without causing it,
 
 For scientific emulators, this gives a clearer view of how the network predicts and a way to spot when a learned feature depends on one training regime. More than that, it turns a neural network into something we can question, test and learn from. Applying the same steps to other systems is a natural next step.
 
-*This post is based on [our paper](LINKX), "Mechanistic interpretability of a Gray-Scott emulator with sparse autoencoders", by [Simone Ciarella](https://orcid.org/0000-0002-9247-139X) and [Federica Riti](https://orcid.org/0000-0002-1466-9077). The code is openly available at [github.com/NLeSC-Knowledge-Development/SAE-GrayScott](https://github.com/NLeSC-Knowledge-Development/SAE-GrayScott).*
+*This post is based on [our paper](https://arxiv.org/pdf/2612.34948), "Mechanistic interpretability of a Gray-Scott emulator with sparse autoencoders", by [Simone Ciarella](https://orcid.org/0000-0002-9247-139X) and [Federica Riti](https://orcid.org/0000-0002-1466-9077). The code is openly available at [github.com/NLeSC-Knowledge-Development/SAE-GrayScott](https://github.com/NLeSC-Knowledge-Development/SAE-GrayScott).*
 
 *This post is part of the [MIME project](https://research-software-directory.org/projects/mime).*
 
